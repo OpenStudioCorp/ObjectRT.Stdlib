@@ -12,6 +12,9 @@ public static class Convert
     /// <summary>Formats an integer as a string.</summary>
     public static string ToString(int value) => value.ToString();
 
+    /// <summary>Formats a 64-bit integer as a string.</summary>
+    public static string ToString(long value) => value.ToString();
+
     /// <summary>Formats a float as a string using the invariant culture (always '.' as the decimal separator).</summary>
     public static string ToStringF(float value) => value.ToString(global::System.Globalization.CultureInfo.InvariantCulture);
 
