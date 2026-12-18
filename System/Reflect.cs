@@ -112,6 +112,14 @@ public static class Reflect
     [MethodBinding]
     public static string[] MethodAttributes(string typeName, string methodName) => Host?.MethodAttributes(typeName, methodName) ?? Array.Empty<string>();
 
+    /// <summary>Attributes applied to a field, as "Name(arg, ...)" strings.</summary>
+    [MethodBinding]
+    public static string[] FieldAttributes(string typeName, string fieldName) => Host?.FieldAttributes(typeName, fieldName) ?? Array.Empty<string>();
+
+    /// <summary>Attributes applied to a method parameter (IR parameter index), as "Name(arg, ...)" strings.</summary>
+    [MethodBinding]
+    public static string[] ParameterAttributes(string typeName, string methodName, int parameterIndex) => Host?.ParameterAttributes(typeName, methodName, parameterIndex) ?? Array.Empty<string>();
+
     /// <summary>The method's declared return type name ("int32", "string", "void", ...), or "" when unknown.</summary>
     [MethodBinding]
     public static string MethodReturn(string typeName, string methodName) => Host?.MethodReturn(typeName, methodName) ?? "";
