@@ -1,4 +1,4 @@
-using ObjektRT.Core.Attributes;
+﻿using ObjektRT.Core.Attributes;
 
 namespace ObjektRT.Stdlib.Generics;
 
@@ -6,8 +6,8 @@ namespace ObjektRT.Stdlib.Generics;
 /// Dict helpers over object-backed dictionaries. A generic ObjektRT stdlib
 /// module. The runtime stores dicts as opaque object handles.
 /// </summary>
-[ClassBinding("Dict")]
-public static class Dict
+[ClassBinding("Dict_n")]
+public static class Dict_n
 {
     /// <summary>Creates a new empty dictionary.</summary>
     public static object Create() => new global::System.Collections.Generic.Dictionary<object, object>();
@@ -29,7 +29,7 @@ public static class Dict
         => ((global::System.Collections.Generic.Dictionary<object, object>)dict).Remove(key);
 
     /// <summary>Returns an array of all keys in <paramref name="dict"/>.</summary>
-    public static object Keys(object dict)
+    public static object[] Keys(object dict)
         => ((global::System.Collections.Generic.Dictionary<object, object>)dict).Keys.ToArray();
 
     /// <summary>Number of entries in <paramref name="dict"/>.</summary>

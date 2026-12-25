@@ -20,9 +20,67 @@ public static class Json
     public static object Parse(string json)
     {
         int pos = 0;
-        var result = ReadValue(json, ref pos);
-        return result ?? "";
+        return ReadValue(json, ref pos)!;
     }
+
+    /// <summary>
+    /// Classifies a parsed JSON value: <c>object</c>, <c>array</c>,
+    /// <c>string</c>, <c>number</c>, <c>bool</c>, or <c>null</c>.
+    /// </summary>
+    public static string Kind(object? value) => value switch
+    {
+        null => "null",
+        string => "string",
+        bool => "bool",
+        int or long or double or float => "number",
+        global::System.Collections.Generic.Dictionary<object, object> => "object",
+        global::System.Collections.Generic.List<object> => "array",
+        _ => "null",
+    };
+
+    /// <summary>Numeric accessor: reads a JSON number as an int (truncating doubles).</summary>
+    public static int AsInt(object? value) => value switch
+    {
+        int i => i,
+        long l => (int)l,
+        double d => (int)d,
+        float f => (int)f,
+        bool b => b ? 1 : 0,
+        string s when int.TryParse(s, global::System.Globalization.NumberStyles.Integer,
+            global::System.Globalization.CultureInfo.InvariantCulture, out var parsed) => parsed,
+        _ => throw new global::System.InvalidOperationException("JSON value is not a number"),
+    };
+
+    /// <summary>Numeric accessor: reads a JSON number as a double.</summary>
+    public static double AsDouble(object? value) => value switch
+    {
+        int i => i,
+        long l => l,
+        double d => d,
+        float f => f,
+        string s when double.TryParse(s, global::System.Globalization.NumberStyles.Float,
+            global::System.Globalization.CultureInfo.InvariantCulture, out var parsed) => parsed,
+        _ => throw new global::System.InvalidOperationException("JSON value is not a number"),
+    };
+
+    /// <summary>String accessor: reads a JSON string (null becomes empty).</summary>
+    public static string AsString(object? value) => value switch
+    {
+        null => "",
+        string s => s,
+        _ => value.ToString() ?? "",
+    };
+
+    /// <summary>Boolean accessor: reads a JSON bool (numbers are truthy when nonzero).</summary>
+    public static bool AsBool(object? value) => value switch
+    {
+        bool b => b,
+        int i => i != 0,
+        long l => l != 0,
+        double d => d != 0,
+        float f => f != 0,
+        _ => false,
+    };
 
     // ── Serialization ───────────────────────────────────────────────
 
@@ -114,7 +172,7 @@ public static class Json
             SkipWhitespace(json, ref pos);
             if (pos < json.Length && json[pos] == ':') pos++;
             var value = ReadValue(json, ref pos);
-            dict[key] = value ?? "";
+            dict[key] = value!;
             SkipWhitespace(json, ref pos);
             if (pos < json.Length && json[pos] == ',') { pos++; continue; }
             if (pos < json.Length && json[pos] == '}') { pos++; break; }
@@ -131,7 +189,7 @@ public static class Json
         while (pos < json.Length)
         {
             var value = ReadValue(json, ref pos);
-            list.Add(value ?? "");
+            list.Add(value!);
             SkipWhitespace(json, ref pos);
             if (pos < json.Length && json[pos] == ',') { pos++; continue; }
             if (pos < json.Length && json[pos] == ']') { pos++; break; }

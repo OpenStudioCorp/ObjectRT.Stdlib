@@ -3,11 +3,12 @@ using ObjektRT.Core.Attributes;
 namespace ObjektRT.Stdlib.Generics;
 
 /// <summary>
-/// Stack helpers over object-backed stacks (LIFO). A generic ObjektRT stdlib
-/// module. The runtime stores stacks as opaque object handles.
+/// Low-level stack helpers over object-backed stacks (LIFO). The Contract
+/// collection Stack&lt;T&gt; is the typed API; this is the native backing helper.
+/// The runtime stores stacks as opaque object handles.
 /// </summary>
-[ClassBinding("Stack")]
-public static class Stack
+[ClassBinding("Stack_n")]
+public static class Stack_n
 {
     /// <summary>Creates a new empty stack.</summary>
     public static object Create() => new global::System.Collections.Generic.Stack<object>();

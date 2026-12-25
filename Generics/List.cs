@@ -6,8 +6,8 @@ namespace ObjektRT.Stdlib.Generics;
 /// List helpers over object-backed lists. A generic ObjektRT stdlib module.
 /// The runtime stores lists as opaque object handles.
 /// </summary>
-[ClassBinding("List")]
-public static class List
+[ClassBinding("List_n")]
+public static class List_n
 {
     /// <summary>Creates a new empty list.</summary>
     public static object Create() => new global::System.Collections.Generic.List<object>();
@@ -54,18 +54,18 @@ public static class List
     /// <summary>
     /// Maps each element through <paramref name="fn"/> into a new list.
     /// Host-provided: the runtime registers a native binding that invokes the
-    /// Contract delegate per element (FEATURE_PROPOSALS §7). This stub exists
+    /// Contract delegate per element (FEATURE_PROPOSALS Â§7). This stub exists
     /// so language compilers can bind the call at compile time.
     /// </summary>
     public static object Map(object list, object fn) => throw new global::System.NotSupportedException(
-        "List.Map is provided by the ObjectRT runtime host.");
+        "List_n.Map is provided by the ObjectRT runtime host.");
 
     /// <summary>
     /// Keeps elements where <paramref name="fn"/> returns true, in order, in a
     /// new list. Host-provided (see <see cref="Map"/>).
     /// </summary>
     public static object Filter(object list, object fn) => throw new global::System.NotSupportedException(
-        "List.Filter is provided by the ObjectRT runtime host.");
+        "List_n.Filter is provided by the ObjectRT runtime host.");
 
     /// <summary>
     /// Folds the list left-to-right: acc = fn(acc, item), starting from
@@ -73,5 +73,5 @@ public static class List
     /// (see <see cref="Map"/>).
     /// </summary>
     public static object Reduce(object list, object fn, object seed) => throw new global::System.NotSupportedException(
-        "List.Reduce is provided by the ObjectRT runtime host.");
+        "List_n.Reduce is provided by the ObjectRT runtime host.");
 }

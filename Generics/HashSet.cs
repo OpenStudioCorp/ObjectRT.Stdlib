@@ -3,11 +3,12 @@ using ObjektRT.Core.Attributes;
 namespace ObjektRT.Stdlib.Generics;
 
 /// <summary>
-/// HashSet helpers over object-backed sets (unique elements). A generic
-/// ObjektRT stdlib module. The runtime stores sets as opaque object handles.
+/// Low-level set helpers over object-backed sets (unique elements). The
+/// Contract collection HashSet&lt;T&gt; is the typed API; this is the native
+/// backing helper. The runtime stores sets as opaque object handles.
 /// </summary>
-[ClassBinding("HashSet")]
-public static class HashSet
+[ClassBinding("HashSet_n")]
+public static class HashSet_n
 {
     /// <summary>Creates a new empty set.</summary>
     public static object Create() => new global::System.Collections.Generic.HashSet<object>();
@@ -29,4 +30,7 @@ public static class HashSet
 
     /// <summary>Returns an array of all elements in the set.</summary>
     public static object[] ToArray(object set) => ((global::System.Collections.Generic.HashSet<object>)set).ToArray();
+
+    /// <summary>Returns the element at <paramref name="index"/> in snapshot order.</summary>
+    public static object Get(object set, int index) => ((global::System.Collections.Generic.HashSet<object>)set).ToArray()[index];
 }

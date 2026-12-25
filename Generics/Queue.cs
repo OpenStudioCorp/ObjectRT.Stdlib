@@ -3,11 +3,12 @@ using ObjektRT.Core.Attributes;
 namespace ObjektRT.Stdlib.Generics;
 
 /// <summary>
-/// Queue helpers over object-backed queues (FIFO). A generic ObjektRT stdlib
-/// module. The runtime stores queues as opaque object handles.
+/// Low-level queue helpers over object-backed queues (FIFO). The Contract
+/// collection Queue&lt;T&gt; is the typed API; this is the native backing helper.
+/// The runtime stores queues as opaque object handles.
 /// </summary>
-[ClassBinding("Queue")]
-public static class Queue
+[ClassBinding("Queue_n")]
+public static class Queue_n
 {
     /// <summary>Creates a new empty queue.</summary>
     public static object Create() => new global::System.Collections.Generic.Queue<object>();
@@ -29,4 +30,10 @@ public static class Queue
 
     /// <summary>Removes all items from the queue.</summary>
     public static void Clear(object queue) => ((global::System.Collections.Generic.Queue<object>)queue).Clear();
+
+    /// <summary>Returns the element at <paramref name="index"/> in front-to-back order.</summary>
+    public static object Get(object queue, int index) => ((global::System.Collections.Generic.Queue<object>)queue).ToArray()[index];
+
+    /// <summary>Returns all elements in front-to-back order.</summary>
+    public static object[] ToArray(object queue) => ((global::System.Collections.Generic.Queue<object>)queue).ToArray();
 }
